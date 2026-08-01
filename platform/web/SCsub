@@ -43,6 +43,7 @@ sys_env.AddJSLibraries([
     "js/libs/library_godot_os.js",
     "js/libs/library_godot_runtime.js",
     "js/libs/library_godot_input.js",
+    "js/libs/library_godot_javascript_singleton.js",
     "js/libs/library_godot_webgl2.js",
 ])
 sys_env.AddJSExterns([
@@ -52,9 +53,6 @@ sys_env.AddJSExterns([
 sys_env.AddJSPost([
     "js/patches/patch_em_gl.js",
 ])
-
-if env["javascript_eval"]:
-    sys_env.AddJSLibraries(["js/libs/library_godot_javascript_singleton.js"])
 
 for lib in sys_env["JS_LIBS"]:
     sys_env.Append(LINKFLAGS=["--js-library", lib.abspath])

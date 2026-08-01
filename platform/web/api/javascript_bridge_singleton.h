@@ -52,7 +52,6 @@ protected:
 	static void _bind_methods();
 
 public:
-	Variant eval(const String &p_code, bool p_use_global_exec_context = false);
 	Ref<JavaScriptObject> get_interface(const String &p_interface);
 	Ref<JavaScriptObject> create_callback(const Callable &p_callable);
 	bool is_js_buffer(Ref<JavaScriptObject> p_js_obj);

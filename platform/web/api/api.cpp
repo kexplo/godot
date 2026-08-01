@@ -62,7 +62,6 @@ JavaScriptBridge::JavaScriptBridge() {
 JavaScriptBridge::~JavaScriptBridge() {}
 
 void JavaScriptBridge::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("eval", "code", "use_global_execution_context"), &JavaScriptBridge::eval, DEFVAL(false));
 	ClassDB::bind_method(D_METHOD("get_interface", "interface"), &JavaScriptBridge::get_interface);
 	ClassDB::bind_method(D_METHOD("create_callback", "callable"), &JavaScriptBridge::create_callback);
 	ClassDB::bind_method(D_METHOD("is_js_buffer", "javascript_object"), &JavaScriptBridge::is_js_buffer);
@@ -80,11 +79,7 @@ void JavaScriptBridge::_bind_methods() {
 	ADD_SIGNAL(MethodInfo("pwa_update_available"));
 }
 
-#if !defined(WEB_ENABLED) || !defined(JAVASCRIPT_EVAL_ENABLED)
-
-Variant JavaScriptBridge::eval(const String &p_code, bool p_use_global_exec_context) {
-	return Variant();
-}
+#if !defined(WEB_ENABLED)
 
 Ref<JavaScriptObject> JavaScriptBridge::get_interface(const String &p_interface) {
 	return Ref<JavaScriptObject>();
